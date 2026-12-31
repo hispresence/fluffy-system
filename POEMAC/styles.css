@@ -1,0 +1,760 @@
+:root {
+    --ink: #1d1d1b;
+    --paper: #f3efe6;
+    --paper-deep: #e8e1d2;
+    --sage: #aab6a0;
+    --rust: #b65f43;
+    --mustard: #d3b45e;
+    --line: rgba(29, 29, 27, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header {
+    height: 92px;
+    padding: 0 6%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.brand span {
+    color: var(--rust);
+}
+
+.nav {
+    display: flex;
+    gap: 34px;
+}
+
+.nav a,
+.socials a {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nav a {
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform 180ms ease;
+}
+
+.nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.theme-toggle {
+    justify-self: end;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.hero {
+    min-height: 680px;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-copy {
+    padding: 80px 8% 80px 11%;
+}
+
+.eyebrow {
+    margin: 0 0 28px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.hero h1,
+.section h2,
+.contact h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.055em;
+}
+
+.hero h1 {
+    max-width: 780px;
+    font-size: clamp(64px, 7.2vw, 108px);
+    line-height: 0.88;
+}
+
+h1 em,
+h2 em {
+    color: var(--rust);
+    font-weight: 400;
+}
+
+.hero-text {
+    max-width: 520px;
+    margin: 32px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.button {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 25px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 2px;
+}
+
+.button-primary {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.text-link {
+    padding-bottom: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--ink);
+}
+
+.text-link span,
+.button span {
+    margin-left: 8px;
+}
+
+.hero-art {
+    height: 680px;
+    position: relative;
+    background: var(--sage);
+}
+
+.art-frame {
+    position: absolute;
+    inset: 48px 12% 48px 12%;
+    overflow: hidden;
+    border: 1px solid rgba(29, 29, 27, 0.18);
+    border-radius: 48% 48% 4px 4px;
+}
+
+.art-frame::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -140px;
+    bottom: -200px;
+    border: 1px solid rgba(29, 29, 27, 0.22);
+    border-radius: 50%;
+}
+
+.portrait {
+    position: absolute;
+    right: 18%;
+    bottom: -20px;
+    left: 18%;
+    height: 500px;
+}
+
+.portrait-head {
+    width: 150px;
+    height: 180px;
+    margin: 0 auto;
+    background: #b66c4f;
+    border-radius: 48% 48% 44% 44%;
+    box-shadow: inset 18px 0 rgba(93, 58, 43, 0.12);
+}
+
+.portrait-neck {
+    width: 60px;
+    height: 70px;
+    margin: -10px auto -5px;
+    background: #ad6549;
+}
+
+.portrait-body {
+    width: 300px;
+    height: 280px;
+    margin: 0 auto;
+    background: #252d27;
+    border-radius: 50% 50% 0 0;
+}
+
+.art-caption {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+.ticker {
+    height: 66px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.ticker-track {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    animation: ticker 24s linear infinite;
+}
+
+.ticker span {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.ticker b {
+    color: var(--mustard);
+    font-size: 10px;
+}
+
+@keyframes ticker {
+    to { transform: translateX(-50%); }
+}
+
+.section {
+    padding: 130px 11%;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 48% 52%;
+}
+
+.section h2 {
+    font-size: clamp(58px, 6vw, 92px);
+    line-height: 0.92;
+}
+
+.about-copy {
+    max-width: 620px;
+    padding-top: 46px;
+}
+
+.about-copy p {
+    max-width: 530px;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.about-copy .lead {
+    margin-top: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    line-height: 1.45;
+}
+
+.about-copy .text-link {
+    display: inline-block;
+    margin-top: 24px;
+}
+
+.work {
+    background: var(--paper-deep);
+}
+
+.horizontal-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+}
+
+.horizontal-heading .text-link {
+    margin-bottom: 8px;
+}
+
+.work-grid {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+}
+
+.card-art {
+    height: 440px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.work-card-large .card-art {
+    height: 520px;
+}
+
+.art-poem {
+    position: relative;
+    color: var(--paper);
+    background: #7d8a75;
+}
+
+.art-poem::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -80px;
+    bottom: -100px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+}
+
+.art-poem p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.art-poem p em {
+    color: #f1cf77;
+}
+
+.quote-mark {
+    position: absolute;
+    top: 44px;
+    left: 55px;
+    color: rgba(243, 239, 230, 0.55);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 90px;
+}
+
+.art-book {
+    background: #cfc1a5;
+}
+
+.book {
+    width: 230px;
+    height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38px 28px 24px;
+    color: var(--paper);
+    background: var(--rust);
+    box-shadow: 12px 12px 0 rgba(29, 29, 27, 0.12);
+}
+
+.book p {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    line-height: 1.12;
+}
+
+.book span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.card-meta p {
+    margin: 0 0 7px;
+    color: rgba(29, 29, 27, 0.62);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.card-meta h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+}
+
+.card-meta > span {
+    font-size: 12px;
+}
+
+.books {
+    background: #f7f4eb;
+}
+
+.book-grid {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.book-cover {
+    height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    border-radius: 3px 12px 12px 3px;
+    box-shadow: 10px 12px 0 rgba(29, 29, 27, 0.08);
+}
+
+.cover-rust {
+    color: var(--paper);
+    background: var(--rust);
+}
+
+.cover-sage {
+    color: var(--ink);
+    background: var(--sage);
+}
+
+.cover-gold {
+    color: var(--ink);
+    background: var(--mustard);
+}
+
+.cover-label,
+.cover-author {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.book-cover h3 {
+    margin: auto 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 0.95;
+}
+
+.book-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+}
+
+.book-info p,
+.book-info span {
+    margin: 0;
+    font-size: 11px;
+}
+
+.book-info p {
+    font-weight: 800;
+}
+
+.book-info span {
+    color: rgba(29, 29, 27, 0.62);
+}
+
+.journal-list {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+}
+
+.journal-item {
+    min-height: 112px;
+    display: grid;
+    grid-template-columns: 160px 1fr 40px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.journal-date {
+    font-size: 12px;
+}
+
+.journal-item h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.journal-arrow {
+    justify-self: end;
+    font-size: 22px;
+    transition: transform 180ms ease;
+}
+
+.journal-item:hover .journal-arrow {
+    transform: translate(4px, -4px);
+}
+
+.contact {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    background: var(--rust);
+    text-align: center;
+}
+
+.contact h2 {
+    margin-bottom: 34px;
+    font-size: clamp(58px, 7vw, 96px);
+    line-height: 0.95;
+}
+
+.contact h2 em {
+    color: #f0cf79;
+}
+
+.button-light {
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.footer {
+    height: 110px;
+    padding: 0 6%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.brand-footer {
+    font-size: 30px;
+}
+
+.footer p {
+    font-size: 11px;
+}
+
+.socials {
+    justify-self: end;
+    display: flex;
+    gap: 24px;
+}
+
+body.dark {
+    --ink: #eee9df;
+    --paper: #1e1f1d;
+    --paper-deep: #292a26;
+    --line: rgba(238, 233, 223, 0.16);
+}
+
+body.dark .button-primary {
+    color: #1e1f1d;
+    background: #eee9df;
+}
+
+body.dark .hero-art {
+    background: #68705f;
+}
+
+body.dark .books {
+    background: var(--paper-deep);
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        height: 78px;
+        grid-template-columns: 1fr auto;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        padding: 80px 8%;
+    }
+
+    .hero-art {
+        height: 520px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about-copy {
+        padding-top: 50px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journal-item {
+        grid-template-columns: 100px 1fr 30px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr auto;
+    }
+
+    .footer p {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .hero-art {
+        height: 430px;
+    }
+
+    .art-frame {
+        inset: 34px 8%;
+    }
+
+    .portrait {
+        right: 5%;
+        left: 5%;
+        height: 390px;
+        transform: scale(0.78);
+        transform-origin: bottom;
+    }
+
+    .section {
+        padding: 90px 7%;
+    }
+
+    .section h2,
+    .contact h2 {
+        font-size: 52px;
+    }
+
+    .horizontal-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .work-card-large .card-art,
+    .card-art {
+        height: 400px;
+    }
+
+    .art-poem p {
+        font-size: 30px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-cover {
+        height: 360px;
+    }
+
+    .journal-item {
+        min-height: 125px;
+        grid-template-columns: 70px 1fr 24px;
+        gap: 10px;
+    }
+
+    .journal-item h3 {
+        font-size: 20px;
+    }
+
+    .contact {
+        min-height: 420px;
+        padding: 70px 7%;
+    }
+
+    .footer {
+        height: 90px;
+    }
+
+    .socials {
+        gap: 14px;
+    }
+
+    .socials a {
+        font-size: 11px;
+    }
+}
